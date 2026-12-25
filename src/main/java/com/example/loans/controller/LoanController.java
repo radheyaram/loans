@@ -1,6 +1,9 @@
 package com.example.loans.controller;
 
+
+
 import com.example.loans.common.constant.LoansConstants;
+import com.example.loans.common.dto.LoansContactInfoDto;
 import com.example.loans.common.dto.ResponseDto;
 import com.example.loans.dto.RequestLoanDto;
 import com.example.loans.dto.ResponseLoanDto;
@@ -9,9 +12,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/loans")
@@ -19,7 +25,11 @@ import org.springframework.web.bind.annotation.*;
 public class LoanController {
 
     private final ILoanService loanService;
+    private final Environment environment;
+    private final LoansContactInfoDto loansContactInfoDto;
 
+    @Value("${image.version}")
+    private  String imageVersion;
 
 
     @PostMapping("/create")
@@ -65,5 +75,20 @@ public class LoanController {
                 .body(new ResponseDto(LoansConstants.STATUS_200, LoansConstants.MESSAGE_200_DELETE));
     }
 
+
+    @GetMapping("/greeting")
+    public ResponseEntity<Map<String,String>> getGreeting() {
+        return ResponseEntity.ok(Map.of("greeting", environment.getProperty("HELLO_WORLD", "Hello World!")));
+    }
+
+    @GetMapping("/build-info")
+    public ResponseEntity<String> getImageVersion() {
+        return ResponseEntity.ok(imageVersion);
+    }
+
+    @GetMapping("/contact-info")
+    public ResponseEntity<LoansContactInfoDto> getAccountsContactInfo() {
+        return ResponseEntity.ok(loansContactInfoDto);
+    }
 
 }
