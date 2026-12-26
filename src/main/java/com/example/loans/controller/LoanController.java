@@ -6,29 +6,31 @@ import com.example.loans.common.constant.LoansConstants;
 import com.example.loans.common.dto.LoansContactInfoDto;
 import com.example.loans.common.dto.ResponseDto;
 import com.example.loans.dto.RequestLoanDto;
-import com.example.loans.dto.ResponseLoanDto;
 import com.example.loans.service.ILoanService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.util.Map;
+import com.example.loans.dto.ResponseLoanDto ;
 
 @RestController
 @RequestMapping("/api/loans")
 @RequiredArgsConstructor
+@RefreshScope
 public class LoanController {
 
     private final ILoanService loanService;
     private final Environment environment;
     private final LoansContactInfoDto loansContactInfoDto;
 
-    @Value("${image.version}")
+    @Value("${build.version}")
     private  String imageVersion;
 
 
@@ -44,7 +46,7 @@ public class LoanController {
     @GetMapping("/fetch")
     public ResponseEntity<ResponseLoanDto> fetchLoanDetails(@RequestParam
                                                             @NotBlank(message = "Mobile number is required")
-                                                            @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be 10 digits")
+                                                             @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be 10 digits")
                                                             String mobileNumber) {
         ResponseLoanDto responseLoanDto = loanService.fetchLoanDetails(mobileNumber);
         return ResponseEntity.status(HttpStatus.OK).body(responseLoanDto);
