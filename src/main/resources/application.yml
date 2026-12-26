@@ -6,7 +6,7 @@ spring:
   config:
     import: "optional:configserver:http://localhost:8071"
   profiles:
-    active: ${SPRING_PROFILES_ACTIVE:qa}
+    active: ${SPRING_PROFILES_ACTIVE:prod}
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/loan_db}
     username: ${DATABASE_USERNAME:postgres}
@@ -23,14 +23,14 @@ logging:
   pattern:
     console: ${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}
 
-image:
-  version: "3.0"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: refresh
 
-loans:
-  message: "Welcome to RamuBank loans related local APIs"
-  contactDetails:
-    name: "Local support team"
-    email: "local-support@ramubank.com"
-  onCallSupport:
-    - "(333) 333-2001"
-    - "(333) 333-2002"
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
